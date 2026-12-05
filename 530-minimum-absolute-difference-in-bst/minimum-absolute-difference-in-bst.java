@@ -1,26 +1,25 @@
 class Solution {
-    int ans = Integer.MAX_VALUE;
-    int prev = -1;
     public int getMinimumDifference(TreeNode root) {
-
-        inorder(root);
+        List<Integer> l = new ArrayList<>();
+        inorder(root,l);
+        int ans =Integer.MAX_VALUE;
+        for(int i =0;i<l.size()-1;i++){
+            ans = Math.min(ans,l.get(i+1)-l.get(i));
+        }
         return ans;
+       
     }
 
-    public void inorder(TreeNode root) {
+    public void inorder(TreeNode root,List<Integer> l) {
 
         if (root == null) {
             return;
         }
 
-        inorder(root.left);
+        inorder(root.left,l);
 
-        if (prev != -1) {
-            ans = Math.min(ans, root.val - prev);
-        }
+        l.add(root.val);
 
-        prev = root.val;
-
-        inorder(root.right);
+        inorder(root.right,l);
     }
 }
